@@ -5,3 +5,22 @@
     box-sizing: border-box;
     font-family: sans-serif, helvetica, monospace, system-ui;
 }
+
+/* Form container */
+.form-cnt {
+    display: flex;
+    flex-direction: column;
+
+    /* justify-content: center; */
+    align-items: center;
+}
+
+
+input[type="email"] {
+    /* appearance: none; */
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+}

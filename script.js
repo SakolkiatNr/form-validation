@@ -1,7 +1,9 @@
-const email = document.getElementById('mail');
 const form = document.querySelector('form');
+const email = document.getElementById('mail');
 const emailError = document.querySelector('#mail + .error');
 
+
+// Email validation
 email.addEventListener("input", () => {
     if (email.validity.valid) {
         emailError.textContent = '';
@@ -9,18 +11,6 @@ email.addEventListener("input", () => {
     } else {
         // show error 
         showError();
-    }
-
-});
-
-form.addEventListener('submit', (event) => {
-    // if email field is invalid
-    if (!email.validity.valid) {
-        // display error
-        showError();
-
-        // prevent submission
-        event.preventDefault();
     }
 });
 
@@ -35,7 +25,48 @@ function showError() {
         // If input is too short
         emailError.textContent = `Email should be at least ${email.minLength} characters; you entered ${email.value.length}`;
     }
-
-    // add active class
-    emailError.className = 'error active';
 }
+
+
+
+
+// Country validation
+const country = document.getElementById('country');
+const countryError = document.querySelector('#country + .error');
+
+function showCountryReq() {
+    // show Error when not input country
+    if (!country.value) {
+        countryError.textContent = 'Please select country';
+    } else {
+        countryError.textContent = '';
+    }
+}
+
+country.addEventListener('input', () => {
+    showCountryReq();
+})
+
+// Postal code validation
+
+// Password validation
+
+
+// Submit 
+form.addEventListener('submit', (event) => {
+    // if email field is invalid
+    if (!email.validity.valid) {
+        // display error
+        showError();
+
+        // prevent submission
+        event.preventDefault();
+    }
+
+    if (!country.valid) {
+        showCountryReq();
+        event.preventDefault();
+    }
+
+    // alert('good job');
+});
