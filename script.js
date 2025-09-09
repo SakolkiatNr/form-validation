@@ -22,8 +22,7 @@ form.addEventListener('submit', (event) => {
         // prevent submission
         event.preventDefault();
     }
-
-})
+});
 
 function showError() {
     if (email.validity.valueMissing) {
