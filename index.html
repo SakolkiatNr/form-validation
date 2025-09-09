@@ -5,16 +5,17 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Document</title>
-	<script src="script.js"></script>
+	<script src="script.js" defer></script>
 	<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 	<form action="" novalidate>
-        <label for="mail">
+        <label for="mail" >
             Email:
+            <input type="email" id="mail" name="mail" required>
+            <span class="error" aria-live="polite"></span>
         </label>
-		<input type="text" id="mail" name="mail" formnovalidate>
 
         <label for="country">
             Country:
@@ -272,7 +273,7 @@
         <label for="postal-code">
             Postal Code:
         </label>
-        <input type="number" name="postal-code" minlength="5", maxlength="5">
+        <input type="number" id="postal-code" name="postal-code" minlength="5", maxlength="5">
 
         <label for="password">
             Password:
@@ -284,6 +285,7 @@
         </label>
         <input type="password" placeholder="confirm password">
 
+        <button type="submit">SUBMIT </button>
 	</form>
 </body>
 
