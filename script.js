@@ -84,10 +84,10 @@ postal.addEventListener('input', () => {
     showPostalError();
 })
 
-
-
-
 // Password validation
+
+
+
 
 
 // Submit 
