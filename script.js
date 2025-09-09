@@ -3,12 +3,25 @@ const form = document.querySelector('form');
 const emailError = document.querySelector('#mail + .error');
 
 email.addEventListener("input", () => {
+    if (email.validity.valid) {
+        emailError.textContent = '';
+        emailError.className = 'error';
+    } else {
+        // show error 
+        showError();
+    }
 
-
-})
+});
 
 form.addEventListener('submit', (event) => {
+    // if email field is invalid
+    if (!email.validity.valid) {
+        // display error
+        showError();
 
+        // prevent submission
+        event.preventDefault();
+    }
 
 })
 
