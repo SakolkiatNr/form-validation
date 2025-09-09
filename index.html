@@ -272,7 +272,8 @@
 
         <label for="postal-code">
             Postal Code:
-            <input type="number" id="postal-code" name="postal-code" minlength="5", maxlength="5">
+            <input type="text" id="postal-code" name="postal-code" maxlength="5" autocomplete="postal-code">
+            <span class="error" aria-live="polite"></span>
         </label>
 
         <label for="password">
