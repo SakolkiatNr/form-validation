@@ -3,6 +3,8 @@ const email = document.getElementById('mail');
 const emailError = document.querySelector('#mail + .error');
 
 
+
+
 // Email validation
 email.addEventListener("input", () => {
     if (email.validity.valid) {
@@ -28,6 +30,9 @@ function showError() {
     emailError.className = "error active";
 }
 
+
+
+
 // Country validation
 const country = document.getElementById('country');
 const countryError = document.querySelector('#country + .error');
@@ -46,6 +51,9 @@ function showCountryReq() {
 country.addEventListener('input', () => {
     showCountryReq();
 })
+
+
+
 
 // Postal code validation
 const postal = document.getElementById('postal-code');
@@ -75,14 +83,19 @@ function showPostalError() {
     } else if (nonDigits){
         // if any non-digits
         postalError.textContent = `Please entered number only`;
-    } 
+    } else {
+        postalError.textContent = `gimme your postal-code plz`;
+    }
     postalError.classList = 'error active';
 }
 
-
 postal.addEventListener('input', () => {
     showPostalError();
+    console.log(postal.validity);
 })
+
+
+
 
 // Password validation
 const pw = document.getElementById('password');
@@ -91,6 +104,9 @@ const pwError = document.querySelector('#password + .error');
 const cfPwError = document.querySelector('#cf-password + .error');
 
 function showPasswordError() {
+    // show requirement
+    pwError.style.display = 'block';
+
     // patterns
     const checkLength = /[a-zA-Z0-9]{8}/;
     const checkOneUpper = /[A-Z]{1,}/;
@@ -105,13 +121,12 @@ function showPasswordError() {
     const upper = checkOneUpper.test(pw.value);
     const lower = checkOneLower.test(pw.value);
 
-    pwError.style.display = 'block';
-
     const lengthMsg = document.querySelector('.error .length');
     const uppperLowerMsg = document.querySelector('.error .upper-lower');
     const numberMsg = document.querySelector('.error .number');
     const spaceMsg = document.querySelector('.error .space') ;
 
+    // dynamic message display
     if (upper && lower) {
         uppperLowerMsg.classList.add('passed');
     } else {
@@ -121,6 +136,11 @@ function showPasswordError() {
     toggleMessage(digit, numberMsg);
     toggleMessage(!space, spaceMsg);
     toggleMessage(length, lengthMsg);
+
+    // hide display when the requirements are met
+    if (upper && lower && digit && length && !space) {
+        pwError.style.display = 'none';
+    }
 }
 
 function toggleMessage(regex, messageElement) {
@@ -133,16 +153,21 @@ function toggleMessage(regex, messageElement) {
 
 
 function showCfPasswordError() {
-
+    if (pw.value !== cfPw.value) {
+        cfPwError.textContent = 'Password do not match';
+    } else {
+        cfPwError.textContent = ``;
+    }
 }
+
+cfPw.addEventListener('input', () => {
+    showCfPasswordError();
+})
 
 pw.addEventListener('input', () => {
     showPasswordError();
-})
-
-
-
-
+    console.log(pw.validity);
+});
 
 // Submit 
 form.addEventListener('submit', (event) => {
@@ -151,13 +176,17 @@ form.addEventListener('submit', (event) => {
         // display error
         showError();
 
-
         // prevent submission
         event.preventDefault();
     }
 
-    if (!country.valid) {
+    if (!country.value) {
         showCountryReq();
+        event.preventDefault();
+    }
+
+    if (!postal.value) {
+        showPostalError();
         event.preventDefault();
     }
 
