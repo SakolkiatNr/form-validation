@@ -2,18 +2,19 @@ const form = document.querySelector('form');
 const email = document.getElementById('mail');
 const emailError = document.querySelector('#mail + .error');
 
+function addPassedClass(element) {
+    element.classList.add('passed');
+    element.classList.remove('error');
+}
 
-
+function removePassedClass(element) {
+    element.classList.remove('passed');
+    element.classList.add('error');
+}
 
 // Email validation
 email.addEventListener("input", () => {
-    if (email.validity.valid) {
-        emailError.textContent = '';
-        emailError.className = 'error';
-    } else {
-        // show error 
-        showError();
-    }
+    showError();
 });
 
 function showError() {
@@ -26,8 +27,16 @@ function showError() {
     } else if (email.validity.tooShort) {
         // If input is too short
         emailError.textContent = `Email should be at least ${email.minLength} characters; you entered ${email.value.length}`;
+    } else {
+        emailError.textContent = '';
+        emailError.className = 'error';
+        addPassedClass(email);
+        return true;
     }
+
+    removePassedClass(email);
     emailError.className = "error active";
+
 }
 
 
@@ -42,9 +51,12 @@ function showCountryReq() {
     if (!country.value) {
         countryError.textContent = 'Please select country';
         countryError.className = "error active";
+        removePassedClass(country);
     } else {
         countryError.textContent = '';
         countryError.className = 'error';
+        addPassedClass(country);
+        return true;
     }
 }
 
@@ -76,7 +88,8 @@ function showPostalError() {
     if (length && digits && !nonDigits) {
         postalError.textContent = '';
         postalError.className = 'error';
-        return;
+        addPassedClass(postal);
+        return true;
     } else if (digits && !nonDigits) {
         // if digit and length < maxlength
         postalError.textContent = `Postal-code is ${postal.maxLength} digits, you entered ${postal.value.length} digits`;
@@ -87,6 +100,7 @@ function showPostalError() {
         postalError.textContent = `gimme your postal-code plz`;
     }
     postalError.classList = 'error active';
+    removePassedClass(postal);
 }
 
 postal.addEventListener('input', () => {
@@ -136,10 +150,12 @@ function showPasswordError() {
     toggleMessage(digit, numberMsg);
     toggleMessage(!space, spaceMsg);
     toggleMessage(length, lengthMsg);
-
+    removePassedClass(pw);
     // hide display when the requirements are met
     if (upper && lower && digit && length && !space) {
         pwError.style.display = 'none';
+        addPassedClass(pw);
+        return true;
     }
 }
 
@@ -151,12 +167,15 @@ function toggleMessage(regex, messageElement) {
     }
 }
 
-
+// Confirm password validation
 function showCfPasswordError() {
     if (pw.value !== cfPw.value) {
         cfPwError.textContent = 'Password do not match';
+        removePassedClass(cfPw);
     } else {
         cfPwError.textContent = ``;
+        addPassedClass(cfPw);
+        return true;
     }
 }
 
@@ -166,29 +185,31 @@ cfPw.addEventListener('input', () => {
 
 pw.addEventListener('input', () => {
     showPasswordError();
-    console.log(pw.validity);
 });
+
+
+
+
 
 // Submit 
 form.addEventListener('submit', (event) => {
     // if email field is invalid
-    if (!email.validity.valid) {
-        // display error
-        showError();
-
-        // prevent submission
+    if (!showError()) {
         event.preventDefault();
     }
 
-    if (!country.value) {
-        showCountryReq();
+    if (!showCountryReq()) {
         event.preventDefault();
     }
 
-    if (!postal.value) {
-        showPostalError();
+    if (!showPostalError()) {
         event.preventDefault();
     }
+
+    if (!showPasswordError()) {
+        event.preventDefault();
+    }
+
 
     // alert('good job');
 });
