@@ -40,8 +40,6 @@ function showError() {
 }
 
 
-
-
 // Country validation
 const country = document.getElementById('country');
 const countryError = document.querySelector('#country + .error');
@@ -63,8 +61,6 @@ function showCountryReq() {
 country.addEventListener('input', () => {
     showCountryReq();
 })
-
-
 
 
 // Postal code validation
@@ -106,9 +102,7 @@ function showPostalError() {
 postal.addEventListener('input', () => {
     showPostalError();
     console.log(postal.validity);
-})
-
-
+});
 
 
 // Password validation
@@ -191,9 +185,6 @@ pw.addEventListener('input', () => {
 });
 
 
-
-
-
 // Submit 
 form.addEventListener('submit', (event) => {
     // if email field is invalid
@@ -217,6 +208,5 @@ form.addEventListener('submit', (event) => {
         event.preventDefault();
     }
 
-
-    // alert('good job');
+    alert('Hooray!');
 });
