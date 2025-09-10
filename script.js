@@ -85,6 +85,38 @@ postal.addEventListener('input', () => {
 })
 
 // Password validation
+const pw = document.getElementById('password');
+const cfPw = document.getElementById('cf-password');
+const pwError = document.querySelector('#password + error');
+const cfpwError = document.querySelector('#cf-password + error');
+
+function showPasswordError() {
+    // 8char
+    const checkLength = /{8}/;
+    // atleast upper lower
+    const checkOneUpper = /[A-Z]{1,}/;
+    const checkOneLower = /[a-z]{1,}/;
+    // atleast 1 number
+    const checkOneDigit = /[0-9]{1,}/;
+    // no space
+    const checkSpace = /\s/;
+
+   const space = checkSpace.test(pw.value);
+   const length = checkLength.test(pw.value);
+   const digit = checkOneDigit.test(pw.value);
+   const upper = checkOneUpper.test(pw.value);
+   const lower = checkOneLower.test(pw.value);
+
+
+
+
+}
+
+
+function showCfPasswordError() {
+
+}
+
 
 
 
