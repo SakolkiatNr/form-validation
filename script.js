@@ -208,5 +208,11 @@ form.addEventListener('submit', (event) => {
         event.preventDefault();
     }
 
-    alert('Hooray!');
+    if (showError() &&
+        showCountryReq() &&
+        showPostalError() &&
+        showPasswordError() &&
+        showCfPasswordError()) {
+            alert('Hooray!');
+        }
 });
