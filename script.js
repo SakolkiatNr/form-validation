@@ -169,14 +169,17 @@ function toggleMessage(regex, messageElement) {
 
 // Confirm password validation
 function showCfPasswordError() {
-    if (pw.value !== cfPw.value) {
+
+    if (cfPw.value === '') {
+        cfPwError.textContent = 'Please confirm your password';
+    } else if (pw.value !== cfPw.value) {
         cfPwError.textContent = 'Password do not match';
-        removePassedClass(cfPw);
     } else {
         cfPwError.textContent = ``;
         addPassedClass(cfPw);
         return true;
     }
+    removePassedClass(cfPw);
 }
 
 cfPw.addEventListener('input', () => {
@@ -207,6 +210,10 @@ form.addEventListener('submit', (event) => {
     }
 
     if (!showPasswordError()) {
+        event.preventDefault();
+    }
+
+    if (!showCfPasswordError()) {
         event.preventDefault();
     }
 
