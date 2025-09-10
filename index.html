@@ -287,7 +287,12 @@
 		<label for="password">
 			Password:
 			<input type="password" id="password" placeholder="Password">
-			<span class="error" aria-live="polite"></span>
+			<div class="error" style="display: none;" aria-live="polite">
+                <div class="length">Contain atleast 8 characters</div>
+                <div class="upper-lower">Contain both lower and uppercase letters</div>
+                <div class="number">Contain 1 number</div>
+                <div class="space">Not contain any space</div>
+            </div>
 		</label>
 
 		<label for="cf-password">

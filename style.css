@@ -12,15 +12,22 @@
     flex-direction: column;
 
     /* justify-content: center; */
-    align-items: center;
+    /* align-items: center; */
 }
 
 
 input[type="email"] {
     /* appearance: none; */
 
-    display: flex;
-    flex-direction: column;
-
     box-sizing: border-box;
+}
+
+
+/* Password requirement messages */
+#password + .error > div {
+    color: red;
+}
+
+#password + .error > .passed {
+    color: green;
 }

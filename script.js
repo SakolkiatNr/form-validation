@@ -87,29 +87,48 @@ postal.addEventListener('input', () => {
 // Password validation
 const pw = document.getElementById('password');
 const cfPw = document.getElementById('cf-password');
-const pwError = document.querySelector('#password + error');
-const cfpwError = document.querySelector('#cf-password + error');
+const pwError = document.querySelector('#password + .error');
+const cfPwError = document.querySelector('#cf-password + .error');
 
 function showPasswordError() {
-    // 8char
-    const checkLength = /{8}/;
-    // atleast upper lower
+    // patterns
+    const checkLength = /[a-zA-Z0-9]{8}/;
     const checkOneUpper = /[A-Z]{1,}/;
     const checkOneLower = /[a-z]{1,}/;
-    // atleast 1 number
     const checkOneDigit = /[0-9]{1,}/;
-    // no space
     const checkSpace = /\s/;
 
-   const space = checkSpace.test(pw.value);
-   const length = checkLength.test(pw.value);
-   const digit = checkOneDigit.test(pw.value);
-   const upper = checkOneUpper.test(pw.value);
-   const lower = checkOneLower.test(pw.value);
+    // regex
+    const space = checkSpace.test(pw.value);
+    const length = checkLength.test(pw.value);
+    const digit = checkOneDigit.test(pw.value);
+    const upper = checkOneUpper.test(pw.value);
+    const lower = checkOneLower.test(pw.value);
 
+    pwError.style.display = 'block';
 
+    const lengthMsg = document.querySelector('.error .length');
+    const uppperLowerMsg = document.querySelector('.error .upper-lower');
+    const numberMsg = document.querySelector('.error .number');
+    const spaceMsg = document.querySelector('.error .space') ;
 
+    if (upper && lower) {
+        uppperLowerMsg.classList.add('passed');
+    } else {
+        uppperLowerMsg.classList.remove('passed');
+    }
 
+    toggleMessage(digit, numberMsg);
+    toggleMessage(!space, spaceMsg);
+    toggleMessage(length, lengthMsg);
+}
+
+function toggleMessage(regex, messageElement) {
+    if (regex) {
+        messageElement.classList.add('passed');
+    } else {
+        messageElement.classList.remove('passed');
+    }
 }
 
 
@@ -117,6 +136,9 @@ function showCfPasswordError() {
 
 }
 
+pw.addEventListener('input', () => {
+    showPasswordError();
+})
 
 
 
